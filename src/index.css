@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: #FBFAF7;
+  color: #0E2540;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: #B4884D; color: #FBFAF7; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-content px-6 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-cream; }
+  .btn-primary { @apply btn bg-accent text-ink-900 hover:bg-accent-dark hover:text-cream shadow-sm hover:shadow-md; }
+  .btn-secondary { @apply btn border border-ink/20 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-cream; }
+  .btn-ghost-light { @apply btn border border-cream/30 text-cream hover:bg-cream hover:text-ink-900; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-accent-dark; }
+  .field { @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink/60; }
+}
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal.in { opacity: 1; transform: translateY(0); }
